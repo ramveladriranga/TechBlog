@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Learn how to scrape JavaScript-rendered pages, wait for content and deal with dynamic loading patterns.">
+<meta name="author" content="Rama Krishna">
+<title>Handling Dynamic Websites with Playwright | TechForge</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../css/style.css">
+<link rel="stylesheet" href="../../css/article.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/themes/prism-tomorrow.min.css">
+<style>
+.series-nav{display:flex;justify-content:space-between;gap:20px;margin-top:55px;padding:20px;border:1px solid var(--border)}
+.series-nav-link{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit;max-width:48%}
+.series-nav-link.next{text-align:right;margin-left:auto}
+.series-nav-link small{display:block;color:var(--text-faint);font-size:.75rem;margin-bottom:3px}
+.series-nav-link span{display:block}
+.series-index{margin:0 0 28px;padding:18px;border-radius:0;background:var(--bg-raised);border:1px solid var(--border)}
+.series-index a{text-decoration:none}
+</style>
+</head>
+<body>
+<div class="article-progress" id="articleProgress"></div>
+
+<nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+<div class="container">
+<a class="navbar-brand" href="../../index.html">Tech<span class="brand-highlight"> Forge </span></a>
+<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavigation"><span class="navbar-toggler-icon"></span></button>
+<div class="collapse navbar-collapse" id="mainNavigation">
+<ul class="navbar-nav ms-auto align-items-lg-center">
+<li class="nav-item"><a class="nav-link" href="../../index.html">Home</a></li>
+<li class="nav-item"><a class="nav-link active" href="#article">Articles</a></li>
+<li class="nav-item"><a class="nav-link" href="../../index.html#topics">Topics</a></li>
+<li class="nav-item"><a class="nav-link" href="../../index.html#projects">Projects</a></li>
+<li class="nav-item"><a class="nav-link" href="../../index.html#about">About</a></li>
+</ul>
+</div>
+</div>
+</nav>
+
+<header class="article-hero">
+<div class="container">
+<span class="article-category"><i class="bi bi-globe2"></i> Web Scraping • Part 3</span>
+<h1 class="article-title">Handling Dynamic Websites with Playwright</h1>
+<p class="article-subtitle">Learn how to scrape JavaScript-rendered pages, wait for content and deal with dynamic loading patterns.</p>
+<div class="article-meta"><span><i class="bi bi-person"></i> Rama Krishna</span>
+<span class="article-meta-divider">•</span>
+<span><i class="bi bi-calendar3"></i> August 30, 2026</span>
+<span class="article-meta-divider">•</span>
+<span><i class="bi bi-clock"></i> 7 min read</span></div>
+<div class="article-hero-visual"><i class="bi bi-diagram-3 article-hero-icon"></i></div>
+</div>
+</header>
+
+<main class="article-section" id="article">
+<div class="container">
+<div class="series-index">
+<strong>Web Scraping Series</strong>
+<span class="ms-2">•</span>
+<a href="index.html" class="ms-2">Series home</a>
+<span class="ms-2 opacity-50">|</span>
+<a href="01-nodejs-scraping.html" class="ms-2">1</a>
+<a href="02-playwright-scraping.html" class="ms-2">2</a>
+<a href="03-dynamic-websites.html" class="ms-2">3</a>
+<a href="04-extraction-validation.html" class="ms-2">4</a>
+<a href="05-reliability-concurrency.html" class="ms-2">5</a>
+<a href="06-storage-production.html" class="ms-2">6</a>
+</div>
+
+<div class="article-layout">
+<article class="article-content">
+
+<h2 id="problem">The Problem with Dynamic Pages</h2>
+<p>A page can look complete in a browser while the initial HTML response contains very little useful data. JavaScript may fetch the data later and render it into the DOM.</p>
+<div class="article-callout"><div class="article-callout-title"><i class="bi bi-search"></i> Diagnose First</div><p class="mb-0">Before choosing Playwright, inspect the network and HTML. Sometimes the data comes from a public JSON endpoint and can be collected more directly.</p></div>
+
+<h2 id="navigation">1. Navigate Reliably</h2>
+<div class="code-block">
+<div class="code-block-header"><span class="code-language">JavaScript</span><button class="copy-code" type="button"><i class="bi bi-copy"></i> Copy</button></div>
+<pre><code class="language-javascript">await page.goto(url, {
+  waitUntil: "domcontentloaded",
+  timeout: 30000
+});</code></pre>
+</div>
+
+<h2 id="waiting">2. Wait for the Data</h2>
+<p>Prefer a selector, URL change or other observable condition over a fixed sleep.</p>
+<div class="code-block">
+<div class="code-block-header"><span class="code-language">JavaScript</span><button class="copy-code" type="button"><i class="bi bi-copy"></i> Copy</button></div>
+<pre><code class="language-javascript">await page.locator(".product-card").first().waitFor({
+  state: "visible",
+  timeout: 15000
+});</code></pre>
+</div>
+
+<h2 id="scroll">3. Infinite Scroll</h2>
+<p>Some sites load more records when the user reaches the bottom. A controlled loop can scroll, wait for the list to grow and stop when no additional content appears.</p>
+<div class="code-block">
+<div class="code-block-header"><span class="code-language">JavaScript</span><button class="copy-code" type="button"><i class="bi bi-copy"></i> Copy</button></div>
+<pre><code class="language-javascript">let previousCount = 0;
+
+for (let attempt = 0; attempt < 10; attempt++) {
+  const count = await page.locator(".product-card").count();
+  if (count === previousCount) break;
+
+  previousCount = count;
+  await page.mouse.wheel(0, 2500);
+  await page.waitForTimeout(1000);
+}</code></pre>
+</div>
+
+<div class="article-callout article-warning"><div class="article-callout-title"><i class="bi bi-exclamation-triangle"></i> Do Not Scroll Forever</div><p class="mb-0">Always define a maximum number of attempts or another termination condition. A scraper needs a predictable stopping point.</p></div>
+
+<h2 id="debug">4. Debug Missing Data</h2>
+<ul><li>Check whether the selector still exists.</li><li>Inspect the rendered DOM.</li><li>Check for frames or shadow DOM.</li><li>Inspect network calls for API responses.</li><li>Capture a screenshot or trace when diagnosing CI failures.</li></ul>
+<div class="code-block">
+<div class="code-block-header"><span class="code-language">Debugging</span><button class="copy-code" type="button"><i class="bi bi-copy"></i> Copy</button></div>
+<pre><code class="language-javascript">await page.screenshot({ path: "debug.png", fullPage: true });</code></pre>
+</div>
+<div class="article-callout"><div class="article-callout-title"><i class="bi bi-arrow-right-circle"></i> Next</div><p class="mb-0">Part 4 turns the extracted elements into validated, reusable data objects.</p></div>
+
+<div class="series-nav"><a class="series-nav-link" href="02-playwright-scraping.html"><i class="bi bi-arrow-left"></i><span><small>Previous</small>Playwright Scraping</span></a><a class="series-nav-link next" href="04-extraction-validation.html"><span><small>Next</small>Extraction & Validation</span><i class="bi bi-arrow-right"></i></a></div>
+</article>
+
+<aside class="article-sidebar">
+<div class="article-toc">
+<div class="article-toc-title">On This Page</div>
+<ul><li><a href="#problem">The Problem</a></li>
+<li><a href="#navigation">Navigation</a></li>
+<li><a href="#waiting">Waiting</a></li>
+<li><a href="#scroll">Infinite Scroll</a></li>
+<li><a href="#debug">Debugging</a></li></ul>
+</div>
+</aside>
+</div>
+</div>
+</main>
+
+<footer>
+<div class="container">
+<div class="footer-brand">Tech<span class="brand-highlight"> Forge </span></div>
+<small>Engineering • Automation • AI</small>
+<hr>
+<div class="footer-bottom"><small>© 2026 TechForge. All rights reserved.</small><small>Built with HTML + Bootstrap</small></div>
+</div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/prism.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-javascript.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-markup.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-json.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-bash.min.js"></script>
+<script src="../../js/article.js"></script>
+</body>
+</html>

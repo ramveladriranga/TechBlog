@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Understand when browser automation is a better choice than Axios and Cheerio for modern websites.">
+<meta name="author" content="Rama Krishna">
+<title>Why Use Playwright for Web Scraping? | TechForge</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../css/style.css">
+<link rel="stylesheet" href="../../css/article.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/themes/prism-tomorrow.min.css">
+<style>
+.series-nav{display:flex;justify-content:space-between;gap:20px;margin-top:55px;padding:20px;border:1px solid var(--border)}
+.series-nav-link{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit;max-width:48%}
+.series-nav-link.next{text-align:right;margin-left:auto}
+.series-nav-link small{display:block;color:var(--text-faint);font-size:.75rem;margin-bottom:3px}
+.series-nav-link span{display:block}
+.series-index{margin:0 0 28px;padding:18px;border-radius:0;background:var(--bg-raised);border:1px solid var(--border)}
+.series-index a{text-decoration:none}
+</style>
+</head>
+<body>
+<div class="article-progress" id="articleProgress"></div>
+
+<nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+<div class="container">
+<a class="navbar-brand" href="../../index.html">Tech<span class="brand-highlight"> Forge </span></a>
+<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavigation"><span class="navbar-toggler-icon"></span></button>
+<div class="collapse navbar-collapse" id="mainNavigation">
+<ul class="navbar-nav ms-auto align-items-lg-center">
+<li class="nav-item"><a class="nav-link" href="../../index.html">Home</a></li>
+<li class="nav-item"><a class="nav-link active" href="#article">Articles</a></li>
+<li class="nav-item"><a class="nav-link" href="../../index.html#topics">Topics</a></li>
+<li class="nav-item"><a class="nav-link" href="../../index.html#projects">Projects</a></li>
+<li class="nav-item"><a class="nav-link" href="../../index.html#about">About</a></li>
+</ul>
+</div>
+</div>
+</nav>
+
+<header class="article-hero">
+<div class="container">
+<span class="article-category"><i class="bi bi-globe2"></i> Web Scraping • Part 2</span>
+<h1 class="article-title">Why Use Playwright for Web Scraping?</h1>
+<p class="article-subtitle">Understand when browser automation is a better choice than Axios and Cheerio for modern websites.</p>
+<div class="article-meta"><span><i class="bi bi-person"></i> Rama Krishna</span>
+<span class="article-meta-divider">•</span>
+<span><i class="bi bi-calendar3"></i> August 30, 2026</span>
+<span class="article-meta-divider">•</span>
+<span><i class="bi bi-clock"></i> 7 min read</span></div>
+<div class="article-hero-visual"><i class="bi bi-diagram-3 article-hero-icon"></i></div>
+</div>
+</header>
+
+<main class="article-section" id="article">
+<div class="container">
+<div class="series-index">
+<strong>Web Scraping Series</strong>
+<span class="ms-2">•</span>
+<a href="index.html" class="ms-2">Series home</a>
+<span class="ms-2 opacity-50">|</span>
+<a href="01-nodejs-scraping.html" class="ms-2">1</a>
+<a href="02-playwright-scraping.html" class="ms-2">2</a>
+<a href="03-dynamic-websites.html" class="ms-2">3</a>
+<a href="04-extraction-validation.html" class="ms-2">4</a>
+<a href="05-reliability-concurrency.html" class="ms-2">5</a>
+<a href="06-storage-production.html" class="ms-2">6</a>
+</div>
+
+<div class="article-layout">
+<article class="article-content">
+
+<h2 id="decision">The Decision: HTTP or Browser?</h2>
+<p>Not every website needs a browser. If the information exists in the initial HTML response, Axios and Cheerio are usually simpler and faster.</p>
+<p>Use a browser when the page needs JavaScript execution, user interaction, browser state or other capabilities that a plain HTTP request cannot provide.</p>
+<div class="article-callout"><div class="article-callout-title"><i class="bi bi-signpost-split"></i> Rule of Thumb</div><p class="mb-0"><strong>Start with HTTP.</strong> Move to Playwright when the target application's behavior actually requires a browser.</p></div>
+
+<h2 id="playwright">1. Why Playwright?</h2>
+<p>Playwright provides browser automation for Chromium, Firefox and WebKit. It can navigate pages, execute JavaScript, interact with elements and inspect the rendered DOM.</p>
+<div class="code-block">
+<div class="code-block-header"><span class="code-language">scraper.js</span><button class="copy-code" type="button"><i class="bi bi-copy"></i> Copy</button></div>
+<pre><code class="language-javascript">import { chromium } from "playwright";
+
+const browser = await chromium.launch({ headless: true });
+const page = await browser.newPage();
+
+await page.goto("https://example.com");
+console.log(await page.title());
+
+await browser.close();</code></pre>
+</div>
+
+<h2 id="basic">2. A Practical Scraper</h2>
+<p>A real scraper normally has separate browser, navigation and extraction responsibilities.</p>
+<div class="code-block">
+<div class="code-block-header"><span class="code-language">JavaScript</span><button class="copy-code" type="button"><i class="bi bi-copy"></i> Copy</button></div>
+<pre><code class="language-javascript">const cards = page.locator(".product-card");
+
+const products = await cards.evaluateAll(elements =>
+  elements.map(card => ({
+    name: card.querySelector(".product-name")?.textContent?.trim() ?? "",
+    price: card.querySelector(".price")?.textContent?.trim() ?? ""
+  }))
+);</code></pre>
+</div>
+
+<h2 id="wait">3. Wait for Conditions, Not Delays</h2>
+<p>Dynamic pages may populate content after the initial navigation. Avoid using arbitrary delays when a meaningful condition can be observed.</p>
+<div class="code-block">
+<div class="code-block-header"><span class="code-language">JavaScript</span><button class="copy-code" type="button"><i class="bi bi-copy"></i> Copy</button></div>
+<pre><code class="language-javascript">await page.goto(url, { waitUntil: "domcontentloaded" });
+await page.locator(".product-card").first().waitFor();</code></pre>
+</div>
+<p>This makes the scraper communicate what it is actually waiting for.</p>
+
+<h2 id="comparison">4. Cheerio vs Playwright</h2>
+<table class="table table-dark table-striped"><thead><tr><th>Need</th><th>Cheerio</th><th>Playwright</th></tr></thead><tbody>
+<tr><td>Static HTML</td><td>Excellent</td><td>Usually unnecessary</td></tr>
+<tr><td>JavaScript rendering</td><td>Limited</td><td>Excellent</td></tr>
+<tr><td>Browser interaction</td><td>No</td><td>Yes</td></tr>
+<tr><td>Resource usage</td><td>Low</td><td>Higher</td></tr>
+<tr><td>Learning curve</td><td>Low</td><td>Moderate</td></tr>
+</tbody></table>
+<div class="article-callout"><div class="article-callout-title"><i class="bi bi-arrow-right-circle"></i> Next</div><p class="mb-0">Part 3 looks at dynamic websites, loading states, infinite scroll and the common causes of missing data.</p></div>
+
+<div class="series-nav"><a class="series-nav-link" href="01-nodejs-scraping.html"><i class="bi bi-arrow-left"></i><span><small>Previous</small>Node.js Scraping</span></a><a class="series-nav-link next" href="03-dynamic-websites.html"><span><small>Next</small>Dynamic Websites</span><i class="bi bi-arrow-right"></i></a></div>
+</article>
+
+<aside class="article-sidebar">
+<div class="article-toc">
+<div class="article-toc-title">On This Page</div>
+<ul><li><a href="#decision">The Decision</a></li>
+<li><a href="#playwright">Playwright</a></li>
+<li><a href="#basic">Basic Scraper</a></li>
+<li><a href="#wait">Waiting</a></li>
+<li><a href="#comparison">Cheerio vs Playwright</a></li></ul>
+</div>
+</aside>
+</div>
+</div>
+</main>
+
+<footer>
+<div class="container">
+<div class="footer-brand">Tech<span class="brand-highlight"> Forge </span></div>
+<small>Engineering • Automation • AI</small>
+<hr>
+<div class="footer-bottom"><small>© 2026 TechForge. All rights reserved.</small><small>Built with HTML + Bootstrap</small></div>
+</div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/prism.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-javascript.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-markup.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-json.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-bash.min.js"></script>
+<script src="../../js/article.js"></script>
+</body>
+</html>

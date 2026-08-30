@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Build UI automation around user journeys, stable locators, maintainable abstractions and reliable execution.">
+<title>UI Automation Strategy | TechForge</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../css/style.css"><link rel="stylesheet" href="../../css/article.css">
+<style>
+.series-strip{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:28px;padding:12px 14px;border:1px solid var(--border);font-family:var(--mono);font-size:.8rem}
+.series-strip a{text-decoration:none;padding:4px 9px;border:1px solid transparent;color:var(--text-dim)} .series-strip a.active{border-color:var(--accent);color:var(--accent);font-weight:700}
+.series-nav{display:flex;justify-content:space-between;gap:20px;margin-top:55px;padding:20px;border:1px solid var(--border)}
+.series-nav a{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit;max-width:48%} .series-nav a.next{text-align:right;margin-left:auto}
+.series-nav small{display:block;color:var(--text-faint);font-size:.75rem;margin-bottom:3px} .article-checklist{list-style:none;padding-left:0}
+.article-checklist li{margin:.7rem 0} .article-checklist i{margin-right:8px}
+.architecture-tree{padding:18px 20px;background:var(--bg-inset);border:1px solid var(--border);overflow:auto;font-family:var(--mono);font-size:.82rem;color:var(--text-dim)}
+</style></head>
+<body>
+<div class="article-progress" id="articleProgress"></div>
+<nav class="navbar navbar-expand-lg navbar-dark sticky-top"><div class="container">
+<a class="navbar-brand" href="../../index.html">Tech<span class="brand-highlight"> Forge </span></a>
+<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavigation"><span class="navbar-toggler-icon"></span></button>
+<div class="collapse navbar-collapse" id="mainNavigation"><ul class="navbar-nav ms-auto align-items-lg-center">
+<li class="nav-item"><a class="nav-link" href="../../index.html">Home</a></li><li class="nav-item"><a class="nav-link active" href="../qa-engineering.html">Articles</a></li>
+<li class="nav-item"><a class="nav-link" href="../../index.html#topics">Topics</a></li><li class="nav-item"><a class="nav-link" href="../../index.html#projects">Projects</a></li>
+</ul></div></div></nav>
+
+<header class="article-hero"><div class="container">
+<span class="article-category"><i class="bi bi-shield-check"></i> QA Engineering • Part 03 of 6</span>
+<h1 class="article-title">UI Automation Strategy</h1><p class="article-subtitle">Build UI automation around user journeys, stable locators, maintainable abstractions and reliable execution.</p>
+<div class="article-meta"><span><i class="bi bi-person"></i> Rama Krishna</span><span class="article-meta-divider">•</span><span><i class="bi bi-journal-text"></i> QA Engineering Series</span><span class="article-meta-divider">•</span><span><i class="bi bi-code-slash"></i> Engineering + Automation</span></div>
+<div class="article-hero-visual"><i class="bi bi-shield-check article-hero-icon"></i></div>
+</div></header>
+
+<main class="article-section" id="article"><div class="container">
+<div class="series-strip"><strong>Series</strong><a href="01-modern-qa-fundamentals.html" class="">01</a><a href="02-api-testing-strategy.html" class="">02</a><a href="03-ui-automation-strategy.html" class="active">03</a><a href="04-test-architecture.html" class="">04</a><a href="05-ci-cd-quality-gates.html" class="">05</a><a href="06-scaling-qa-engineering.html" class="">06</a><a href="../qa-engineering.html" class="ms-auto">Series Home <i class="bi bi-arrow-right"></i></a></div>
+<div class="article-layout"><article class="article-content">
+<h2 id="scope">What Should Be Automated?</h2>
+<p>Automation is valuable when a scenario is repeatable, important, reasonably deterministic and expensive to execute manually. Prioritize critical business flows and regression-heavy areas.</p>
+<div class="article-callout"><div class="article-callout-title"><i class="bi bi-lightbulb"></i> Good Automation Candidate</div><p class="mb-0"><strong>High business value + repeatable behavior + stable expected result + frequent execution.</strong></p></div>
+
+<h2 id="locators">1. Locator Strategy</h2>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-language">TypeScript</span>
+    <button class="copy-code" type="button"><i class="bi bi-copy"></i> Copy</button>
+  </div>
+  <pre><code class="language-javascript">await page.getByRole(&quot;button&quot;, {{
+  name: &quot;Submit order&quot;
+}}).click();
+
+await page.getByLabel(&quot;Email address&quot;)
+  .fill(&quot;tester@example.com&quot;);</code></pre>
+</div>
+<p>Prefer semantic and user-facing locators. Avoid deeply coupled selectors that make harmless UI refactoring break tests.</p>
+
+<h2 id="pom">2. Page Objects</h2>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-language">TypeScript</span>
+    <button class="copy-code" type="button"><i class="bi bi-copy"></i> Copy</button>
+  </div>
+  <pre><code class="language-javascript">export class CheckoutPage {{
+  constructor(private readonly page: Page) {{}}
+
+  async submitOrder() {{
+    await this.page.getByRole(&quot;button&quot;, {{
+      name: &quot;Place order&quot;
+    }}).click();
+  }}
+}}</code></pre>
+</div>
+<p>Page objects should encapsulate UI mechanics while tests describe business intent. Keep them focused rather than turning one page object into an entire application API.</p>
+
+<h2 id="data">3. Test Data</h2>
+<p>Test data should be predictable, isolated and easy to reset. For parallel execution, prefer unique records or controlled fixtures instead of shared mutable accounts.</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-language">TypeScript</span>
+    <button class="copy-code" type="button"><i class="bi bi-copy"></i> Copy</button>
+  </div>
+  <pre><code class="language-javascript">const user = {{
+  email: `qa-${{Date.now()}}@example.com`,
+  role: &quot;standard&quot;
+}};</code></pre>
+</div>
+
+<h2 id="flaky">4. Flaky Tests</h2>
+<p>A flaky test is a reliability problem, not just an annoyance. Track flaky failures separately, capture evidence and fix synchronization, data or environment problems rather than masking them with unlimited retries.</p>
+
+<h2 id="parallel">5. Parallel Execution</h2>
+<p>Parallel execution can reduce feedback time, but only when tests are isolated. Review shared data, ports, files, accounts and external dependencies before increasing workers.</p>
+
+<div class="series-nav"><a href="02-api-testing-strategy.html"><i class="bi bi-arrow-left"></i><span><small>Previous</small>API Testing Strategy</span></a><a href="04-test-architecture.html" class="next"><span><small>Next</small>Test Architecture & Framework Design</span><i class="bi bi-arrow-right"></i></a></div></article>
+<aside class="article-sidebar"><div class="article-toc"><div class="article-toc-title">On This Page</div><ul><li><a href="#scope">What to Automate</a></li><li><a href="#locators">Locator Strategy</a></li><li><a href="#pom">Page Objects</a></li><li><a href="#data">Test Data</a></li><li><a href="#flaky">Flaky Tests</a></li><li><a href="#parallel">Parallel Execution</a></li></ul></div></aside></div>
+</div></main>
+
+<footer><div class="container"><div class="footer-brand">Tech<span class="brand-highlight"> Forge </span></div><small>Engineering • Automation • AI</small><hr>
+<div class="footer-bottom"><small>© 2026 TechForge. All rights reserved.</small><small>Built with HTML + Bootstrap</small></div></div></footer>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+const progress=document.getElementById("articleProgress");
+window.addEventListener("scroll",()=>{const d=document.documentElement,h=d.scrollHeight-d.clientHeight;progress.style.width=(h?(d.scrollTop/h)*100:0)+"%";});
+document.querySelectorAll(".copy-code").forEach(button=>{button.addEventListener("click",async()=>{const source=button.closest(".code-block").querySelector("code").innerText;await navigator.clipboard.writeText(source);const old=button.innerHTML;button.innerHTML='<i class="bi bi-check2"></i> Copied';setTimeout(()=>button.innerHTML=old,1200);});});
+</script></body></html>

@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Design a maintainable automation framework with clear boundaries for tests, pages, fixtures, utilities and configuration.">
+<title>Test Architecture & Framework Design | TechForge</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../css/style.css"><link rel="stylesheet" href="../../css/article.css">
+<style>
+.series-strip{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:28px;padding:12px 14px;border:1px solid var(--border);font-family:var(--mono);font-size:.8rem}
+.series-strip a{text-decoration:none;padding:4px 9px;border:1px solid transparent;color:var(--text-dim)} .series-strip a.active{border-color:var(--accent);color:var(--accent);font-weight:700}
+.series-nav{display:flex;justify-content:space-between;gap:20px;margin-top:55px;padding:20px;border:1px solid var(--border)}
+.series-nav a{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit;max-width:48%} .series-nav a.next{text-align:right;margin-left:auto}
+.series-nav small{display:block;color:var(--text-faint);font-size:.75rem;margin-bottom:3px} .article-checklist{list-style:none;padding-left:0}
+.article-checklist li{margin:.7rem 0} .article-checklist i{margin-right:8px}
+.architecture-tree{padding:18px 20px;background:var(--bg-inset);border:1px solid var(--border);overflow:auto;font-family:var(--mono);font-size:.82rem;color:var(--text-dim)}
+</style></head>
+<body>
+<div class="article-progress" id="articleProgress"></div>
+<nav class="navbar navbar-expand-lg navbar-dark sticky-top"><div class="container">
+<a class="navbar-brand" href="../../index.html">Tech<span class="brand-highlight"> Forge </span></a>
+<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavigation"><span class="navbar-toggler-icon"></span></button>
+<div class="collapse navbar-collapse" id="mainNavigation"><ul class="navbar-nav ms-auto align-items-lg-center">
+<li class="nav-item"><a class="nav-link" href="../../index.html">Home</a></li><li class="nav-item"><a class="nav-link active" href="../qa-engineering.html">Articles</a></li>
+<li class="nav-item"><a class="nav-link" href="../../index.html#topics">Topics</a></li><li class="nav-item"><a class="nav-link" href="../../index.html#projects">Projects</a></li>
+</ul></div></div></nav>
+
+<header class="article-hero"><div class="container">
+<span class="article-category"><i class="bi bi-shield-check"></i> QA Engineering • Part 04 of 6</span>
+<h1 class="article-title">Test Architecture & Framework Design</h1><p class="article-subtitle">Design a maintainable automation framework with clear boundaries for tests, pages, fixtures, utilities and configuration.</p>
+<div class="article-meta"><span><i class="bi bi-person"></i> Rama Krishna</span><span class="article-meta-divider">•</span><span><i class="bi bi-journal-text"></i> QA Engineering Series</span><span class="article-meta-divider">•</span><span><i class="bi bi-code-slash"></i> Engineering + Automation</span></div>
+<div class="article-hero-visual"><i class="bi bi-shield-check article-hero-icon"></i></div>
+</div></header>
+
+<main class="article-section" id="article"><div class="container">
+<div class="series-strip"><strong>Series</strong><a href="01-modern-qa-fundamentals.html" class="">01</a><a href="02-api-testing-strategy.html" class="">02</a><a href="03-ui-automation-strategy.html" class="">03</a><a href="04-test-architecture.html" class="active">04</a><a href="05-ci-cd-quality-gates.html" class="">05</a><a href="06-scaling-qa-engineering.html" class="">06</a><a href="../qa-engineering.html" class="ms-auto">Series Home <i class="bi bi-arrow-right"></i></a></div>
+<div class="article-layout"><article class="article-content">
+<h2 id="structure">Framework Structure</h2>
+<p>A framework should make the correct path easy. Keep test intent, UI/API mechanics, data, configuration and reporting concerns separated.</p>
+<pre class="architecture-tree"><code>qa-automation/
+├── tests/
+├── pages/
+├── components/
+├── fixtures/
+├── api/
+├── test-data/
+├── utils/
+├── config/
+├── playwright.config.ts
+└── package.json</code></pre>
+
+<h2 id="config">1. Configuration</h2>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-language">TypeScript</span>
+    <button class="copy-code" type="button"><i class="bi bi-copy"></i> Copy</button>
+  </div>
+  <pre><code class="language-javascript">export default defineConfig({{
+  testDir: &quot;./tests&quot;,
+  timeout: 30_000,
+  retries: process.env.CI ? 2 : 0,
+  use: {{
+    baseURL: process.env.BASE_URL,
+    trace: &quot;retain-on-failure&quot;
+  }}
+}});</code></pre>
+</div>
+
+<h2 id="fixtures">2. Fixtures</h2>
+<p>Fixtures are useful for reusable setup such as authenticated users, API clients, page objects or generated test data.</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-language">TypeScript</span>
+    <button class="copy-code" type="button"><i class="bi bi-copy"></i> Copy</button>
+  </div>
+  <pre><code class="language-javascript">type Fixtures = {{
+  authenticatedPage: Page;
+}};
+
+export const test = base.extend&lt;Fixtures&gt;({{
+  authenticatedPage: async ({{ page }}, use) =&gt; {{
+    // perform controlled authentication setup
+    await use(page);
+  }}
+}});</code></pre>
+</div>
+
+<h2 id="utils">3. Utilities</h2>
+<p>Utilities should represent genuinely reusable technical operations. Avoid placing business workflows in a generic utility file; that usually hides test intent.</p>
+
+<h2 id="environment">4. Environment Management</h2>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-language">TypeScript</span>
+    <button class="copy-code" type="button"><i class="bi bi-copy"></i> Copy</button>
+  </div>
+  <pre><code class="language-javascript">const baseURL = process.env.BASE_URL;
+
+if (!baseURL) {{
+  throw new Error(&quot;BASE_URL is required&quot;);
+}}</code></pre>
+</div>
+<p>Environment-specific values should be externalized. Secrets should never be committed to the repository.</p>
+
+<h2 id="reporting">5. Reporting</h2>
+<p>A useful framework provides actionable evidence: test result, error, trace, screenshot, video or logs where appropriate. Reporting is part of framework design, not an afterthought.</p>
+
+<div class="series-nav"><a href="03-ui-automation-strategy.html"><i class="bi bi-arrow-left"></i><span><small>Previous</small>UI Automation Strategy</span></a><a href="05-ci-cd-quality-gates.html" class="next"><span><small>Next</small>CI/CD & Quality Gates</span><i class="bi bi-arrow-right"></i></a></div></article>
+<aside class="article-sidebar"><div class="article-toc"><div class="article-toc-title">On This Page</div><ul><li><a href="#structure">Framework Structure</a></li><li><a href="#config">Configuration</a></li><li><a href="#fixtures">Fixtures</a></li><li><a href="#utils">Utilities</a></li><li><a href="#environment">Environment Management</a></li><li><a href="#reporting">Reporting</a></li></ul></div></aside></div>
+</div></main>
+
+<footer><div class="container"><div class="footer-brand">Tech<span class="brand-highlight"> Forge </span></div><small>Engineering • Automation • AI</small><hr>
+<div class="footer-bottom"><small>© 2026 TechForge. All rights reserved.</small><small>Built with HTML + Bootstrap</small></div></div></footer>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+const progress=document.getElementById("articleProgress");
+window.addEventListener("scroll",()=>{const d=document.documentElement,h=d.scrollHeight-d.clientHeight;progress.style.width=(h?(d.scrollTop/h)*100:0)+"%";});
+document.querySelectorAll(".copy-code").forEach(button=>{button.addEventListener("click",async()=>{const source=button.closest(".code-block").querySelector("code").innerText;await navigator.clipboard.writeText(source);const old=button.innerHTML;button.innerHTML='<i class="bi bi-check2"></i> Copied';setTimeout(()=>button.innerHTML=old,1200);});});
+</script></body></html>

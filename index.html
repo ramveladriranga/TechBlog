@@ -1,0 +1,1245 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Practical engineering, automation, AI, Playwright, web scraping and QA engineering articles.">
+
+    <meta name="author" content="Rama Krishna">
+
+    <title>TechForge | Engineering • Automation • AI</title>
+
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+
+</head>
+
+
+<body>
+
+
+    <!-- =====================================================
+     NAVIGATION
+===================================================== -->
+
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+
+        <div class="container">
+
+            <!-- Brand -->
+
+            <a class="navbar-brand" href="index.html">
+
+            Tech<span class="brand-highlight">Forge</span>
+
+        </a>
+
+
+            <!-- Mobile Menu Button -->
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavigation" aria-controls="mainNavigation" aria-expanded="false" aria-label="Toggle navigation">
+
+            <span class="navbar-toggler-icon"></span>
+
+        </button>
+
+
+            <!-- Navigation -->
+
+            <div class="collapse navbar-collapse" id="mainNavigation">
+
+                <ul class="navbar-nav ms-auto align-items-lg-center">
+
+                    <li class="nav-item">
+
+                        <a class="nav-link active" href="index.html">
+
+                        Home
+
+                    </a>
+
+                    </li>
+
+
+                    <li class="nav-item">
+
+                        <a class="nav-link" href="#articles">
+
+                        Articles
+
+                    </a>
+
+                    </li>
+
+
+                    <li class="nav-item">
+
+                        <a class="nav-link" href="#topics">
+
+                        Topics
+
+                    </a>
+
+                    </li>
+
+
+                    <li class="nav-item">
+
+                        <a class="nav-link" href="#projects">
+
+                        Projects
+
+                    </a>
+
+                    </li>
+
+
+                    <li class="nav-item">
+
+                        <a class="nav-link" href="#about">
+
+                        About
+
+                    </a>
+
+                    </li>
+
+
+                    <li class="nav-item ms-lg-3 mt-3 mt-lg-0">
+
+                        <a href="#newsletter" class="btn btn-primary-custom">
+
+                        Subscribe
+
+                    </a>
+
+                    </li>
+
+                </ul>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+
+
+    <!-- =====================================================
+     HERO SECTION
+===================================================== -->
+
+    <section class="hero-section">
+
+        <div class="container">
+
+            <div class="row align-items-center">
+
+
+                <!-- Hero Content -->
+
+                <div class="col-lg-7">
+
+                    <div class="hero-badge">
+
+                        <i class="bi bi-stars"></i> QA / SDET notes from production
+
+                    </div>
+
+
+                    <h1 class="hero-title">
+
+                        Tests that hold up
+                        <span class="gradient-text">
+                        after you ship.
+                    </span>
+
+                    </h1>
+
+
+                    <p class="hero-description">
+
+                        Notes on Playwright, web scraping, AI-assisted testing and QA engineering — written from projects that actually ran in CI, flaked, and got fixed.
+
+                    </p>
+
+
+                    <div class="hero-actions">
+
+                        <a href="#articles" class="btn btn-primary-custom">
+
+                        Explore Articles
+
+                        <i class="bi bi-arrow-right ms-2"></i>
+
+                    </a>
+
+
+                        <a href="#projects" class="btn btn-outline-custom">
+
+                        View Projects
+
+                    </a>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- Terminal -->
+
+                <div class="col-lg-5">
+
+                    <div class="code-terminal">
+
+                        <div class="terminal-header">
+
+                            <span></span>
+                            <span></span>
+                            <span></span>
+
+                        </div>
+
+
+                        <div class="terminal-body">
+
+                            <div><span class="code-comment">$</span> npx playwright test --grep @checkout</div>
+
+                            <div>&nbsp;</div>
+
+                            <div><span class="code-string">✓</span> checkout / guest flow <span class="code-comment">(1.2s)</span></div>
+
+                            <div><span class="code-string">✓</span> checkout / saved card <span class="code-comment">(0.9s)</span></div>
+
+                            <div><span class="code-fail">✘</span> checkout / promo code <span class="code-comment">(3.1s)</span></div>
+
+                            <div>&nbsp;</div>
+
+                            <div><span class="code-comment">2 passed, 1 failed</span></div>
+
+                            <div><span class="code-comment">retrying flaky test... </span><span class="code-string">✓ passed</span></div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =====================================================
+     FEATURED ARTICLE
+===================================================== -->
+
+    <section class="section-section">
+
+        <div class="container">
+
+            <div class="featured-card">
+
+                <div class="row align-items-center">
+
+
+                    <div class="col-lg-8">
+
+                        <span class="section-label">
+                        Featured Article
+                    </span>
+
+
+                        <h2 class="featured-title">
+
+                            Web Scraping in 2026: Building Production-Ready Scrapers
+
+                        </h2>
+
+
+                        <p class="featured-description">
+
+                            A walk through the six problems that actually break scrapers in production — rendering, rate limits, selector drift, retries — using Node.js and Playwright.
+
+                        </p>
+
+
+                        <div class="article-tags">
+
+                            <span class="article-tag">
+                            Web Scraping
+                        </span>
+
+                            <span class="article-tag">
+                            Playwright
+                        </span>
+
+                            <span class="article-tag">
+                            Node.js
+                        </span>
+
+                        </div>
+
+
+                        <a href="articles/web-scraping.html" class="btn btn-primary-custom mt-3">
+
+                        Read Article
+
+                        <i class="bi bi-arrow-right ms-2"></i>
+
+                    </a>
+
+                    </div>
+
+
+                    <div class="col-lg-4 text-center">
+
+                        <i class="bi bi-code-slash featured-icon">
+                    </i>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =====================================================
+     TOPICS
+===================================================== -->
+
+    <section class="section-section" id="topics">
+
+        <div class="container">
+
+
+            <div class="section-heading">
+
+                <h2>
+                    Topics
+                </h2>
+
+                <p>
+                    Four areas I actually work in, not a full engineering syllabus.
+                </p>
+
+            </div>
+
+
+            <div class="row g-4">
+
+
+                <!-- Web Scraping -->
+
+                <div class="col-md-6 col-lg-3">
+
+                    <div class="topic-card">
+
+                        <div class="topic-icon">
+
+                            <i class="bi bi-globe2"></i>
+
+                        </div>
+
+
+                        <h5>
+                            Web Scraping
+                        </h5>
+
+
+                        <p>
+
+                            Browser automation, data extraction and production scraping systems.
+
+                        </p>
+
+
+                        <a href="articles/web-scraping.html" class="topic-link">
+
+                        Explore
+                        <i class="bi bi-arrow-right"></i>
+
+                    </a>
+
+                    </div>
+
+                </div>
+
+
+                <!-- AI -->
+
+                <div class="col-md-6 col-lg-3">
+
+                    <div class="topic-card">
+
+                        <div class="topic-icon">
+
+                            <i class="bi bi-robot"></i>
+
+                        </div>
+
+
+                        <h5>
+                            AI Automation
+                        </h5>
+
+
+                        <p>
+
+                            AI agents, LLM integrations and intelligent automation.
+
+                        </p>
+
+
+                        <a href="articles/ai-automation.html" class="topic-link">
+
+                        Explore
+                        <i class="bi bi-arrow-right"></i>
+
+                    </a>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Playwright -->
+
+                <div class="col-md-6 col-lg-3">
+
+                    <div class="topic-card">
+
+                        <div class="topic-icon">
+
+                            <i class="bi bi-browser-chrome"></i>
+
+                        </div>
+
+
+                        <h5>
+                            Playwright
+                        </h5>
+
+
+                        <p>
+
+                            E2E automation, framework architecture and advanced techniques.
+
+                        </p>
+
+
+                        <a href="articles/playwright.html" class="topic-link">
+
+                        Explore
+                        <i class="bi bi-arrow-right"></i>
+
+                    </a>
+
+                    </div>
+
+                </div>
+
+
+                <!-- QA -->
+
+                <div class="col-md-6 col-lg-3">
+
+                    <div class="topic-card">
+
+                        <div class="topic-icon">
+
+                            <i class="bi bi-check2-circle"></i>
+
+                        </div>
+
+
+                        <h5>
+                            QA Engineering
+                        </h5>
+
+
+                        <p>
+
+                            Testing principles, automation, CI/CD and engineering practices.
+
+                        </p>
+
+
+                        <a href="articles/qa-engineering.html" class="topic-link">
+
+                        Explore
+                        <i class="bi bi-arrow-right"></i>
+
+                    </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =====================================================
+     LATEST ARTICLES
+===================================================== -->
+
+    <section class="section-section" id="articles">
+
+        <div class="container">
+
+
+            <div class="section-heading-row">
+
+                <div>
+
+                    <h2>
+                        Latest Articles
+                    </h2>
+
+                    <p>
+                        Fresh ideas, tutorials and experiments.
+                    </p>
+
+                </div>
+
+
+                <a href="articles.html" class="topic-link">
+
+                View All
+                <i class="bi bi-arrow-right"></i>
+
+            </a>
+
+            </div>
+
+
+            <div class="row g-4">
+
+
+                <!-- Article -->
+
+                <div class="col-md-6 col-lg-4">
+
+                    <article class="article-card" role="link" tabindex="0" data-href="articles/web-scraping.html">
+
+
+                        <div class="article-image">
+
+                            <i class="bi bi-diagram-3"></i>
+
+                        </div>
+
+
+                        <div class="article-content">
+
+                            <span class="article-tag">
+
+                            Web Scraping
+
+                        </span>
+
+
+                            <h3>
+
+                                How to Build a Production-Ready Web Scraper
+
+                            </h3>
+
+
+                            <p>
+
+                                Architecture, retries, concurrency, browser automation and data storage.
+
+                            </p>
+
+
+                            <div class="article-meta">
+
+                                8 min read
+                                <span>•</span> Aug 2026
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+
+
+                <!-- Article -->
+
+                <div class="col-md-6 col-lg-4">
+
+                    <article class="article-card" role="link" tabindex="0" data-href="articles/ai-automation.html">
+
+
+                        <div class="article-image">
+
+                            <i class="bi bi-robot"></i>
+
+                        </div>
+
+
+                        <div class="article-content">
+
+                            <span class="article-tag">
+
+                            AI
+
+                        </span>
+
+
+                            <h3>
+
+                                Building Your First AI Automation Workflow
+
+                            </h3>
+
+
+                            <p>
+
+                                Connect LLMs, tools and automation to solve real engineering problems.
+
+                            </p>
+
+
+                            <div class="article-meta">
+
+                                10 min read
+                                <span>•</span> Aug 2026
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+
+
+                <!-- Article -->
+
+                <div class="col-md-6 col-lg-4">
+
+                    <article class="article-card" role="link" tabindex="0" data-href="articles/playwright.html">
+
+
+                        <div class="article-image">
+
+                            <i class="bi bi-browser-chrome"></i>
+
+                        </div>
+
+
+                        <div class="article-content">
+
+                            <span class="article-tag">
+
+                            Playwright
+
+                        </span>
+
+
+                            <h3>
+
+                                Playwright Framework Architecture That Scales
+
+                            </h3>
+
+
+                            <p>
+
+                                Build maintainable automation frameworks using fixtures, POM and reusable utilities.
+
+                            </p>
+
+
+                            <div class="article-meta">
+
+                                12 min read
+                                <span>•</span> Aug 2026
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+
+
+                <!-- Article -->
+
+                <div class="col-md-6 col-lg-4">
+
+                    <article class="article-card" role="link" tabindex="0" data-href="articles/qa-engineering.html">
+
+
+                        <div class="article-image">
+
+                            <i class="bi bi-bug"></i>
+
+                        </div>
+
+
+                        <div class="article-content">
+
+                            <span class="article-tag">
+
+                            QA
+
+                        </span>
+
+
+                            <h3>
+
+                                Testing Principles Every Automation Engineer Should Know
+
+                            </h3>
+
+
+                            <p>
+
+                                Understand testing fundamentals before writing automation code.
+
+                            </p>
+
+
+                            <div class="article-meta">
+
+                                9 min read
+                                <span>•</span> Aug 2026
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+
+
+                <!-- Article -->
+
+                <div class="col-md-6 col-lg-4">
+
+                    <article class="article-card" role="link" tabindex="0" data-href="articles/playwright/06-ci-cd-reporting.html">
+
+
+                        <div class="article-image">
+
+                            <i class="bi bi-cloud-arrow-up"></i>
+
+                        </div>
+
+
+                        <div class="article-content">
+
+                            <span class="article-tag">
+
+                            DevOps
+
+                        </span>
+
+
+                            <h3>
+
+                                Running Playwright Tests in CI/CD
+
+                            </h3>
+
+
+                            <p>
+
+                                Jenkins, GitHub Actions, Docker and test reporting.
+
+                            </p>
+
+
+                            <div class="article-meta">
+
+                                7 min read
+                                <span>•</span> Jul 2026
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+
+
+                <!-- Article -->
+
+                <div class="col-md-6 col-lg-4">
+
+                    <article class="article-card" role="link" tabindex="0" data-href="articles/qa-engineering.html">
+
+
+                        <div class="article-image">
+
+                            <i class="bi bi-lightbulb"></i>
+
+                        </div>
+
+
+                        <div class="article-content">
+
+                            <span class="article-tag">
+
+                            Projects
+
+                        </span>
+
+
+                            <h3>
+
+                                5 Automation Projects Worth Building
+
+                            </h3>
+
+
+                            <p>
+
+                                Real-world projects that can strengthen your engineering portfolio.
+
+                            </p>
+
+
+                            <div class="article-meta">
+
+                                6 min read
+                                <span>•</span> Jul 2026
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =====================================================
+     PROJECTS
+===================================================== -->
+
+    <section class="section-section" id="projects">
+
+        <div class="container">
+
+
+            <div class="section-heading">
+
+                <h2>
+                    Real-World Projects
+                </h2>
+
+                <p>
+                    I don't just write about technology. I build with it.
+                </p>
+
+            </div>
+
+
+            <div class="row g-4">
+
+
+                <!-- VisionIQ -->
+
+                <div class="col-lg-4">
+
+                    <div class="project-card">
+
+                        <div class="project-icon">
+
+                            <i class="bi bi-eye"></i>
+
+                        </div>
+
+
+                        <h4>
+                            VisionIQ
+                        </h4>
+
+
+                        <p>
+
+                            An end-to-end visual testing platform combining design comparison, browser testing and intelligent UX analysis.
+
+                        </p>
+
+
+                        <a href="#" class="topic-link">
+
+                        View Project
+                        <i class="bi bi-arrow-right"></i>
+
+                    </a>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- AI Automation -->
+
+                <div class="col-lg-4">
+
+                    <div class="project-card">
+
+                        <div class="project-icon">
+
+                            <i class="bi bi-cpu"></i>
+
+                        </div>
+
+
+                        <h4>
+                            Automation Intelligence
+                        </h4>
+
+
+                        <p>
+
+                            Intelligent automation solutions combining AI with modern testing frameworks.
+
+                        </p>
+
+
+                        <a href="#" class="topic-link">
+
+                        View Project
+                        <i class="bi bi-arrow-right"></i>
+
+                    </a>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- Scraping Lab -->
+
+                <div class="col-lg-4">
+
+                    <div class="project-card">
+
+                        <div class="project-icon">
+
+                            <i class="bi bi-search"></i>
+
+                        </div>
+
+
+                        <h4>
+                            Web Scraping Lab
+                        </h4>
+
+
+                        <p>
+
+                            Experiments and production-style scraping projects using Playwright, Puppeteer and Node.js.
+
+                        </p>
+
+
+                        <a href="#" class="topic-link">
+
+                        View Project
+                        <i class="bi bi-arrow-right"></i>
+
+                    </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =====================================================
+     ABOUT
+===================================================== -->
+
+    <section class="section-section about-section" id="about">
+
+        <div class="container">
+
+            <div class="row align-items-center">
+
+
+                <div class="col-md-2">
+
+                    <div class="author-avatar">
+
+                        RK
+
+                    </div>
+
+                </div>
+
+
+                <div class="col-md-10">
+
+                    <span class="section-label">
+                    About the Author
+                </span>
+
+
+                    <h2>
+
+                        Rama Krishna, QA / SDET engineer.
+
+                    </h2>
+
+
+                    <p>
+
+                        I’m a QA and test automation professional focused on building reliable, maintainable software through practical engineering and automation. My work spans Playwright, TypeScript, API testing, CI/CD, accessibility, and modern quality engineering practices.
+
+                    </p>
+
+
+                    <p>
+
+                        I’m particularly interested in the intersection of <strong>QA, automation,
+                    and AI</strong> — exploring how AI-assisted test generation, intelligent automation, self-healing concepts, and AI agents can solve real engineering problems and reduce repetitive testing work.
+
+                    </p>
+
+
+                    <p>
+
+                        TechForge is where I document what I build, learn, experiment with, and fix: production automation challenges, framework design, API testing, Playwright, web scraping, AI automation, accessibility, and lessons learned from real engineering work.
+
+                    </p>
+
+
+                    <p class="mb-0">
+
+                        I believe good automation is more than making tests pass — it should be dependable, readable, scalable, and useful to the team. If you’re exploring similar problems, connect with me on
+                        <a href="https://github.com/ramveladriranga" target="_blank" rel="noopener noreferrer">GitHub</a> or <a href="https://www.linkedin.com/in/ramakrishna-veladri-ranga-343458153/" target="_blank" rel="noopener noreferrer">LinkedIn</a>.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =====================================================
+     NEWSLETTER
+===================================================== -->
+
+    <section class="section-section" id="newsletter">
+
+        <div class="container">
+
+            <div class="newsletter-card text-center">
+
+
+                <i class="bi bi-envelope-paper newsletter-icon"></i>
+
+
+                <h2>
+                    New articles, no spam
+                </h2>
+
+
+                <p>
+
+                    One email when something new goes up. No drip campaign, no "10 tips" filler.
+
+                </p>
+
+
+                <form class="newsletter-form">
+
+                    <input type="email" class="form-control" placeholder="Enter your email" required>
+
+
+                    <button type="submit" class="btn btn-primary-custom">
+
+                    Subscribe
+
+                </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =====================================================
+     FOOTER
+===================================================== -->
+
+    <footer>
+
+        <div class="container">
+
+
+            <div class="row align-items-center">
+
+
+                <div class="col-md-6">
+
+                    <div class="footer-brand">
+
+                        Tech<span class="brand-highlight">
+                        Forge
+                    </span>
+
+                    </div>
+
+
+                    <small>
+                    Engineering • Automation • AI
+                </small>
+
+                </div>
+
+
+                <div class="col-md-6 text-md-end mt-3 mt-md-0">
+
+                    <a href="https://github.com/ramveladriranga" class="social-link" target="_blank" rel="noopener noreferrer" aria-label="GitHub Profile">
+
+                        <i class="bi bi-github"></i>
+
+                    </a>
+
+
+                    <a href="https://www.linkedin.com/in/ramakrishna-veladri-ranga-343458153" class="social-link" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn Profile">
+
+                        <i class="bi bi-linkedin"></i>
+
+                    </a>
+
+
+                    <a href="#" class="social-link">
+
+                        <i class="bi bi-twitter-x"></i>
+
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <hr>
+
+
+            <div class="footer-bottom">
+
+                <small>
+                © 2026 TechForge.
+                All rights reserved.
+            </small>
+
+
+                <small>
+                Built with HTML + Bootstrap
+            </small>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+
+
+    <!-- =====================================================
+     BOOTSTRAP JS
+===================================================== -->
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+    </script>
+
+
+    <!-- Custom JS -->
+
+    <script src="js/main.js">
+    </script>
+
+
+    <script>
+        document.querySelectorAll(".article-card[data-href]").forEach(card => {
+            const go = () => {
+                window.location.href = card.dataset.href;
+            };
+            card.addEventListener("click", go);
+            card.addEventListener("keydown", e => {
+                if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    go();
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>

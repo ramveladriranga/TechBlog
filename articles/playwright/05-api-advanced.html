@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Combine API setup with UI validation and use Playwright features that make larger suites faster and clearer.">
+<title>API + UI + Advanced Automation | TechForge</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../css/style.css">
+<link rel="stylesheet" href="../../css/article.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/themes/prism-tomorrow.min.css">
+<style>
+.series-strip{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:28px;padding:12px 14px;border:1px solid var(--border);font-family:var(--mono);font-size:.8rem}
+.series-strip a{text-decoration:none;padding:4px 9px;border:1px solid transparent;color:var(--text-dim)}
+.series-strip a.active{border-color:var(--accent);color:var(--accent);font-weight:700}
+.series-nav{display:flex;justify-content:space-between;gap:20px;margin-top:55px;padding:20px;border:1px solid var(--border)}
+.series-nav a{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit;max-width:48%}
+.series-nav a.next{text-align:right;margin-left:auto}
+.series-nav small{display:block;color:var(--text-faint);font-size:.75rem;margin-bottom:3px}
+.article-checklist{list-style:none;padding-left:0}
+.article-checklist li{margin:.7rem 0;padding-left:22px;position:relative;color:var(--text-dim)}
+.article-checklist i{position:absolute;left:0;top:3px;color:var(--pass);margin-right:0}
+.article-checklist i.bi-x-circle,.article-checklist i.bi-exclamation-circle,.article-checklist i.bi-exclamation-triangle{color:var(--fail)}
+.architecture-tree{padding:18px 20px;background:var(--bg-inset);border:1px solid var(--border);overflow:auto;font-family:var(--mono);font-size:.82rem;color:var(--text-dim)}
+</style>
+</head>
+<body>
+<div class="article-progress" id="articleProgress"></div>
+
+<nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+<div class="container">
+<a class="navbar-brand" href="../../index.html">Tech<span class="brand-highlight"> Forge </span></a>
+<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavigation">
+<span class="navbar-toggler-icon"></span></button>
+<div class="collapse navbar-collapse" id="mainNavigation">
+<ul class="navbar-nav ms-auto align-items-lg-center">
+<li class="nav-item"><a class="nav-link" href="../../index.html">Home</a></li>
+<li class="nav-item"><a class="nav-link active" href="../playwright.html">Articles</a></li>
+<li class="nav-item"><a class="nav-link" href="../../index.html#topics">Topics</a></li>
+<li class="nav-item"><a class="nav-link" href="../../index.html#projects">Projects</a></li>
+</ul>
+</div>
+</div>
+</nav>
+
+<header class="article-hero">
+<div class="container">
+<span class="article-category"><i class="bi bi-browser-chrome"></i> Playwright • Part 05 of 6</span>
+<h1 class="article-title">API + UI + Advanced Automation</h1>
+<p class="article-subtitle">Combine API setup with UI validation and use Playwright features that make larger suites faster and clearer.</p>
+<div class="article-meta">
+<span><i class="bi bi-person"></i> Rama Krishna</span>
+<span class="article-meta-divider">•</span>
+<span><i class="bi bi-journal-text"></i> Playwright Series</span>
+<span class="article-meta-divider">•</span>
+<span><i class="bi bi-code-slash"></i> TypeScript</span>
+</div>
+<div class="article-hero-visual"><i class="bi bi-browser-chrome article-hero-icon"></i></div>
+</div>
+</header>
+
+<main class="article-section" id="article">
+<div class="container">
+<div class="series-strip">
+<strong>Series</strong>
+<a href="01-fundamentals.html" class="">01</a><a href="02-locators.html" class="">02</a><a href="03-page-object-model.html" class="">03</a><a href="04-fixtures-test-data.html" class="">04</a><a href="05-api-advanced.html" class="active">05</a><a href="06-ci-cd-reporting.html" class="">06</a>
+<a href="../playwright.html" class="ms-auto">Series Home <i class="bi bi-arrow-right"></i></a>
+</div>
+
+<div class="article-layout">
+<article class="article-content">
+
+<h2 id="api">API + UI Automation</h2>
+<p>Clicking through five screens just to get a cart with three items in it before your actual test starts is slow, and it's testing checkout by accident on the way to testing something else. Create that state with one API call instead, and spend the UI's slowness budget on the thing you actually came here to verify.</p>
+
+<h2 id="hybrid">1. Create Data Through an API</h2>
+
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-language">TypeScript</span>
+    <button class="copy-code" type="button"><i class="bi bi-copy"></i> Copy</button>
+  </div>
+  <pre><code class="language-javascript">const response = await request.post(&quot;/api/orders&quot;, {
+  data: {
+    customerId: &quot;customer-123&quot;,
+    items: [{ sku: &quot;SKU-100&quot;, quantity: 1 }]
+  }
+});
+
+expect(response.ok()).toBeTruthy();
+
+const order = await response.json();</code></pre>
+</div>
+
+
+<h2 id="auth">2. Reuse Authentication State</h2>
+
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-language">TypeScript</span>
+    <button class="copy-code" type="button"><i class="bi bi-copy"></i> Copy</button>
+  </div>
+  <pre><code class="language-javascript">await page.context().storageState({
+  path: &quot;playwright/.auth/user.json&quot;
+});</code></pre>
+</div>
+
+
+<p>Reused correctly, this turns "log in" from a 3-second UI flow at the top of every test into a file read. Just don't commit that JSON file to the repo — it's a live session token, not a fixture.</p>
+
+<h2 id="parallel">3. Parallel Execution</h2>
+<p>Turning on parallel workers is one config line. The real work happened earlier — every test needing its own data, no test caring what order it runs in. Flip this switch on a suite that isn't isolated yet, and you'll just get the same flaky failures, faster.</p>
+
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-language">TypeScript</span>
+    <button class="copy-code" type="button"><i class="bi bi-copy"></i> Copy</button>
+  </div>
+  <pre><code class="language-javascript">// playwright.config.ts
+export default defineConfig({
+  workers: process.env.CI ? 2 : undefined,
+  fullyParallel: true
+});</code></pre>
+</div>
+
+
+<h2 id="network">4. Network Control</h2>
+
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-language">TypeScript</span>
+    <button class="copy-code" type="button"><i class="bi bi-copy"></i> Copy</button>
+  </div>
+  <pre><code class="language-javascript">await page.route(&quot;**/api/features&quot;, async route =&gt; {
+  await route.fulfill({
+    status: 200,
+    contentType: &quot;application/json&quot;,
+    body: JSON.stringify({
+      newCheckout: true
+    })
+  });
+});</code></pre>
+</div>
+
+
+<h2 id="strategy">5. Putting it together</h2>
+<ul class="article-checklist">
+  <li><i class="bi bi-check2-circle"></i> APIs set up state; the UI verifies the one journey you actually care about.</li>
+  <li><i class="bi bi-check2-circle"></i> Reused auth state should be gitignored, per-environment, and rotated like any other credential.</li>
+  <li><i class="bi bi-check2-circle"></i> Design for parallel workers from day one — retrofitting isolation onto 200 tests is a rough week.</li>
+  <li><i class="bi bi-check2-circle"></i> Mock the network for edge cases you can't otherwise trigger (a 500, a slow response) — not to avoid hitting a real API you should just be testing against.</li>
+</ul>
+
+<div class="series-nav">
+<a href="04-fixtures-test-data.html"><i class="bi bi-arrow-left"></i><span><small>Previous</small>Fixtures, Hooks & Test Data</span></a>
+<a href="06-ci-cd-reporting.html" class="next"><span><small>Next</small>CI/CD, Reporting & Production Framework</span><i class="bi bi-arrow-right"></i></a>
+</div>
+</article>
+
+<aside class="article-sidebar">
+<div class="article-toc">
+<div class="article-toc-title">On This Page</div>
+<ul><li><a href="#api">API Context</a></li><li><a href="#hybrid">Hybrid Testing</a></li><li><a href="#auth">Authentication State</a></li><li><a href="#parallel">Parallel Execution</a></li><li><a href="#network">Network Control</a></li><li><a href="#strategy">Advanced Strategy</a></li></ul>
+</div>
+</aside>
+</div>
+</div>
+</main>
+
+<footer>
+<div class="container">
+<div class="footer-brand">Tech<span class="brand-highlight"> Forge </span></div>
+<small>Engineering • Automation • AI</small>
+<hr>
+<div class="footer-bottom">
+<small>© 2026 TechForge. All rights reserved.</small>
+<small>Built with HTML + Bootstrap</small>
+</div>
+</div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/prism.min.js"></script>
+<script>
+const progress = document.getElementById("articleProgress");
+window.addEventListener("scroll", () => {
+  const d = document.documentElement;
+  const h = d.scrollHeight - d.clientHeight;
+  progress.style.width = (h ? (d.scrollTop / h) * 100 : 0) + "%";
+});
+document.querySelectorAll(".copy-code").forEach(button => {
+  button.addEventListener("click", async () => {
+    const source = button.closest(".code-block").querySelector("code").innerText;
+    await navigator.clipboard.writeText(source);
+    const old = button.innerHTML;
+    button.innerHTML = '<i class="bi bi-check2"></i> Copied';
+    setTimeout(() => button.innerHTML = old, 1200);
+  });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="TechForge Playwright Automation learning path.">
+<title>Playwright Automation Learning Path | TechForge</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/article.css">
+<style>
+.series-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.series-card{height:100%;padding:28px;border:1px solid var(--border);border-radius:0;background:var(--bg-raised);transition:.2s ease}
+.series-card:hover{border-color:var(--border-strong)}
+.series-number{font-family:"JetBrains Mono",monospace;color:var(--text-faint);font-weight:700}
+.series-card h2{margin-top:10px}
+.series-card p{color:var(--text-dim)}
+.series-card a{text-decoration:none}
+.series-strip{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:28px;padding:12px 14px;border:1px solid var(--border);font-family:var(--mono);font-size:.8rem}
+.series-strip a{text-decoration:none;padding:5px 9px;border-radius:0}
+.path-step{display:flex;gap:14px;margin:10px 0}
+@media(max-width:768px){.series-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="article-progress" id="articleProgress"></div>
+
+<nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+<div class="container">
+<a class="navbar-brand" href="../index.html">Tech<span class="brand-highlight"> Forge </span></a>
+<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavigation">
+<span class="navbar-toggler-icon"></span></button>
+<div class="collapse navbar-collapse" id="mainNavigation">
+<ul class="navbar-nav ms-auto align-items-lg-center">
+<li class="nav-item"><a class="nav-link" href="../index.html">Home</a></li>
+<li class="nav-item"><a class="nav-link active" href="#article">Articles</a></li>
+<li class="nav-item"><a class="nav-link" href="../index.html#topics">Topics</a></li>
+<li class="nav-item"><a class="nav-link" href="../index.html#projects">Projects</a></li>
+</ul>
+</div>
+</div>
+</nav>
+
+<header class="article-hero">
+<div class="container">
+<span class="article-category"><i class="bi bi-browser-chrome"></i> Playwright • Learning Path</span>
+<h1 class="article-title">Playwright <span class="gradient-text">Automation Engineering</span></h1>
+<p class="article-subtitle">A practical six-part series that moves from browser automation fundamentals to a maintainable TypeScript framework running in CI/CD.</p>
+<div class="article-meta">
+<span><i class="bi bi-person"></i> Rama Krishna</span>
+<span class="article-meta-divider">•</span>
+<span><i class="bi bi-journal-text"></i> 6 Parts</span>
+<span class="article-meta-divider">•</span>
+<span><i class="bi bi-code-slash"></i> Playwright + TypeScript</span>
+</div>
+<div class="article-hero-visual"><i class="bi bi-browser-chrome article-hero-icon"></i></div>
+</div>
+</header>
+
+<main class="article-section" id="article">
+<div class="container">
+
+<div class="series-strip">
+<strong>Series</strong>
+<a href="playwright/01-fundamentals.html">01</a>
+<a href="playwright/02-locators.html">02</a>
+<a href="playwright/03-page-object-model.html">03</a>
+<a href="playwright/04-fixtures-test-data.html">04</a>
+<a href="playwright/05-api-advanced.html">05</a>
+<a href="playwright/06-ci-cd-reporting.html">06</a>
+</div>
+
+<div class="article-layout">
+<article class="article-content">
+
+<h2>How This Series Works</h2>
+<p>Six parts, in the order I'd actually teach them: get the basics right, pick locators that survive a redesign, structure the suite so it scales past one contributor, then wire it into CI. Skipping ahead to part 6 without parts 1–3 is how you end up automating a mess faster.</p>
+
+<div class="article-callout">
+<div class="article-callout-title"><i class="bi bi-bullseye"></i> Learning Path</div>
+<div class="path-step"><strong>01</strong><span><b>Fundamentals</b> — browsers, contexts, pages and assertions.</span></div>
+<div class="path-step"><strong>02</strong><span><b>Reliable locators</b> — role, label, text, test IDs and locator strategy.</span></div>
+<div class="path-step"><strong>03</strong><span><b>Page Object Model</b> — separate test intent from UI mechanics.</span></div>
+<div class="path-step"><strong>04</strong><span><b>Fixtures & data</b> — reusable setup, isolation and controlled test data.</span></div>
+<div class="path-step"><strong>05</strong><span><b>Advanced automation</b> — API + UI, authentication, parallelism and network control.</span></div>
+<div class="path-step"><strong>06</strong><span><b>Production framework</b> — configuration, reporting, diagnostics and CI/CD.</span></div>
+</div>
+
+<h2>Six-Part Series</h2>
+
+<div class="series-grid">
+
+<div class="series-card">
+<span class="series-number">PART 01</span>
+<h2>Playwright Automation Fundamentals</h2>
+<p>Build the foundation with pages, contexts, assertions and automation principles.</p>
+<a href="playwright/01-fundamentals.html">Read Part 1 <i class="bi bi-arrow-right"></i></a>
+</div>
+
+<div class="series-card">
+<span class="series-number">PART 02</span>
+<h2>Locators & Reliable Element Strategies</h2>
+<p>Choose selectors that communicate intent and remain stable as the UI evolves.</p>
+<a href="playwright/02-locators.html">Read Part 2 <i class="bi bi-arrow-right"></i></a>
+</div>
+
+<div class="series-card">
+<span class="series-number">PART 03</span>
+<h2>Page Object Model</h2>
+<p>Create maintainable page and component abstractions without overengineering.</p>
+<a href="playwright/03-page-object-model.html">Read Part 3 <i class="bi bi-arrow-right"></i></a>
+</div>
+
+<div class="series-card">
+<span class="series-number">PART 04</span>
+<h2>Fixtures, Hooks & Test Data</h2>
+<p>Build reusable setup while preserving test independence and readability.</p>
+<a href="playwright/04-fixtures-test-data.html">Read Part 4 <i class="bi bi-arrow-right"></i></a>
+</div>
+
+<div class="series-card">
+<span class="series-number">PART 05</span>
+<h2>API + UI + Advanced Automation</h2>
+<p>Use APIs for setup and Playwright for user-facing validation and advanced control.</p>
+<a href="playwright/05-api-advanced.html">Read Part 5 <i class="bi bi-arrow-right"></i></a>
+</div>
+
+<div class="series-card">
+<span class="series-number">PART 06</span>
+<h2>CI/CD, Reporting & Production Framework</h2>
+<p>Turn a local suite into a repeatable engineering capability with diagnostics and CI.</p>
+<a href="playwright/06-ci-cd-reporting.html">Read Part 6 <i class="bi bi-arrow-right"></i></a>
+</div>
+
+</div>
+
+<div class="article-callout mt-5">
+<div class="article-callout-title"><i class="bi bi-github"></i> GitHub Project Direction</div>
+<p class="mb-0"><b>Tests → POM → Fixtures → API/UI → Reporting → CI/CD.</b> The learning path can evolve directly alongside your Playwright framework repository.</p>
+</div>
+
+</article>
+
+<aside class="article-sidebar">
+<div class="article-toc">
+<div class="article-toc-title">Series Contents</div>
+<ul>
+<li><a href="playwright/01-fundamentals.html">01. Fundamentals</a></li>
+<li><a href="playwright/02-locators.html">02. Locators</a></li>
+<li><a href="playwright/03-page-object-model.html">03. Page Object Model</a></li>
+<li><a href="playwright/04-fixtures-test-data.html">04. Fixtures & Data</a></li>
+<li><a href="playwright/05-api-advanced.html">05. API + UI</a></li>
+<li><a href="playwright/06-ci-cd-reporting.html">06. CI/CD & Production</a></li>
+</ul>
+</div>
+</aside>
+</div>
+</div>
+</main>
+
+<footer>
+<div class="container">
+<div class="footer-brand">Tech<span class="brand-highlight"> Forge </span></div>
+<small>Engineering • Automation • AI</small>
+<hr>
+<div class="footer-bottom">
+<small>© 2026 TechForge. All rights reserved.</small>
+<small>Built with HTML + Bootstrap</small>
+</div>
+</div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

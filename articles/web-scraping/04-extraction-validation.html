@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Design a scraper that produces reliable objects instead of loosely formatted page text.">
+<meta name="author" content="Rama Krishna">
+<title>Extract and Validate Structured Scraping Data | TechForge</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../css/style.css">
+<link rel="stylesheet" href="../../css/article.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/themes/prism-tomorrow.min.css">
+<style>
+.series-nav{display:flex;justify-content:space-between;gap:20px;margin-top:55px;padding:20px;border:1px solid var(--border)}
+.series-nav-link{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit;max-width:48%}
+.series-nav-link.next{text-align:right;margin-left:auto}
+.series-nav-link small{display:block;color:var(--text-faint);font-size:.75rem;margin-bottom:3px}
+.series-nav-link span{display:block}
+.series-index{margin:0 0 28px;padding:18px;border-radius:0;background:var(--bg-raised);border:1px solid var(--border)}
+.series-index a{text-decoration:none}
+</style>
+</head>
+<body>
+<div class="article-progress" id="articleProgress"></div>
+
+<nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+<div class="container">
+<a class="navbar-brand" href="../../index.html">Tech<span class="brand-highlight"> Forge </span></a>
+<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavigation"><span class="navbar-toggler-icon"></span></button>
+<div class="collapse navbar-collapse" id="mainNavigation">
+<ul class="navbar-nav ms-auto align-items-lg-center">
+<li class="nav-item"><a class="nav-link" href="../../index.html">Home</a></li>
+<li class="nav-item"><a class="nav-link active" href="#article">Articles</a></li>
+<li class="nav-item"><a class="nav-link" href="../../index.html#topics">Topics</a></li>
+<li class="nav-item"><a class="nav-link" href="../../index.html#projects">Projects</a></li>
+<li class="nav-item"><a class="nav-link" href="../../index.html#about">About</a></li>
+</ul>
+</div>
+</div>
+</nav>
+
+<header class="article-hero">
+<div class="container">
+<span class="article-category"><i class="bi bi-globe2"></i> Web Scraping • Part 4</span>
+<h1 class="article-title">Extract and Validate Structured Scraping Data</h1>
+<p class="article-subtitle">Design a scraper that produces reliable objects instead of loosely formatted page text.</p>
+<div class="article-meta"><span><i class="bi bi-person"></i> Rama Krishna</span>
+<span class="article-meta-divider">•</span>
+<span><i class="bi bi-calendar3"></i> August 30, 2026</span>
+<span class="article-meta-divider">•</span>
+<span><i class="bi bi-clock"></i> 7 min read</span></div>
+<div class="article-hero-visual"><i class="bi bi-diagram-3 article-hero-icon"></i></div>
+</div>
+</header>
+
+<main class="article-section" id="article">
+<div class="container">
+<div class="series-index">
+<strong>Web Scraping Series</strong>
+<span class="ms-2">•</span>
+<a href="index.html" class="ms-2">Series home</a>
+<span class="ms-2 opacity-50">|</span>
+<a href="01-nodejs-scraping.html" class="ms-2">1</a>
+<a href="02-playwright-scraping.html" class="ms-2">2</a>
+<a href="03-dynamic-websites.html" class="ms-2">3</a>
+<a href="04-extraction-validation.html" class="ms-2">4</a>
+<a href="05-reliability-concurrency.html" class="ms-2">5</a>
+<a href="06-storage-production.html" class="ms-2">6</a>
+</div>
+
+<div class="article-layout">
+<article class="article-content">
+
+<h2 id="model">Why a Data Model Matters</h2>
+<p>A scraper becomes useful when its output is predictable. Define the fields you want before writing selectors.</p>
+<div class="article-callout"><div class="article-callout-title"><i class="bi bi-diagram-2"></i> Example Model</div><p class="mb-0"><code>{ name, price, availability, rating, url }</code></p></div>
+
+<h2 id="extract">1. Extract the Fields</h2>
+<div class="code-block">
+<div class="code-block-header"><span class="code-language">JavaScript</span><button class="copy-code" type="button"><i class="bi bi-copy"></i> Copy</button></div>
+<pre><code class="language-javascript">const product = {
+  name: await card.locator(".product-name").textContent(),
+  price: await card.locator(".price").textContent(),
+  url: await card.locator("a").getAttribute("href")
+};</code></pre>
+</div>
+
+<h2 id="normalize">2. Normalize Before Returning</h2>
+<p>Normalize whitespace, convert relative URLs and clean presentation-oriented text at the extraction boundary.</p>
+<div class="code-block">
+<div class="code-block-header"><span class="code-language">JavaScript</span><button class="copy-code" type="button"><i class="bi bi-copy"></i> Copy</button></div>
+<pre><code class="language-javascript">const cleanText = value =>
+  (value ?? "").replace(/\\s+/g, " ").trim();
+
+const absoluteUrl = new URL(relativeUrl, baseUrl).href;</code></pre>
+</div>
+
+<h2 id="validate">3. Validate Important Fields</h2>
+<p>Selectors can silently stop matching when a website changes. Validation turns silent bad data into an explicit failure.</p>
+<div class="code-block">
+<div class="code-block-header"><span class="code-language">JavaScript</span><button class="copy-code" type="button"><i class="bi bi-copy"></i> Copy</button></div>
+<pre><code class="language-javascript">if (!product.name) {
+  throw new Error("Product name was not extracted");
+}
+
+if (!product.url) {
+  throw new Error("Product URL was not extracted");
+}</code></pre>
+</div>
+
+<h2 id="test">4. Unit Test the Parser</h2>
+<p>The parser is a good unit-test target because it does not need a live website. Give it representative HTML and assert the returned object.</p>
+<div class="code-block">
+<div class="code-block-header"><span class="code-language">Jest</span><button class="copy-code" type="button"><i class="bi bi-copy"></i> Copy</button></div>
+<pre><code class="language-javascript">test("extracts product data", () => {
+  const result = parseProduct($, baseUrl);
+
+  expect(result.name).toBe("Test Product");
+  expect(result.price).toBe("$20.00");
+  expect(result.url).toContain("/products/test-product");
+});</code></pre>
+</div>
+<div class="article-callout"><div class="article-callout-title"><i class="bi bi-shield-check"></i> Test the Boundary</div><p class="mb-0">Testing parsing separately means a selector change can be caught without depending on network availability.</p></div>
+
+<div class="series-nav"><a class="series-nav-link" href="03-dynamic-websites.html"><i class="bi bi-arrow-left"></i><span><small>Previous</small>Dynamic Websites</span></a><a class="series-nav-link next" href="05-reliability-concurrency.html"><span><small>Next</small>Reliability & Concurrency</span><i class="bi bi-arrow-right"></i></a></div>
+</article>
+
+<aside class="article-sidebar">
+<div class="article-toc">
+<div class="article-toc-title">On This Page</div>
+<ul><li><a href="#model">Data Model</a></li>
+<li><a href="#extract">Extraction</a></li>
+<li><a href="#normalize">Normalization</a></li>
+<li><a href="#validate">Validation</a></li>
+<li><a href="#test">Testing</a></li></ul>
+</div>
+</aside>
+</div>
+</div>
+</main>
+
+<footer>
+<div class="container">
+<div class="footer-brand">Tech<span class="brand-highlight"> Forge </span></div>
+<small>Engineering • Automation • AI</small>
+<hr>
+<div class="footer-bottom"><small>© 2026 TechForge. All rights reserved.</small><small>Built with HTML + Bootstrap</small></div>
+</div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/prism.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-javascript.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-markup.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-json.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-bash.min.js"></script>
+<script src="../../js/article.js"></script>
+</body>
+</html>

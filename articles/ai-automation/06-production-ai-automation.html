@@ -1,0 +1,61 @@
+<!doctype html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta name="description" content="Design AI automation that is observable, secure, cost-aware and safe enough to integrate into engineering workflows."><title>Production AI Automation Architecture | TechForge</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../css/style.css"><link rel="stylesheet" href="../../css/article.css">
+<style>.series-strip{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:28px;padding:12px 14px;border:1px solid var(--border);font-family:var(--mono);font-size:.8rem}.series-strip a{text-decoration:none;padding:5px 9px;border-radius:0}.series-strip a.active{border-color:var(--accent);color:var(--accent);font-weight:700}.series-nav{display:flex;justify-content:space-between;gap:20px;margin-top:55px;padding:20px;border:1px solid var(--border)}.series-nav a{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit;max-width:48%}.series-nav a.next{text-align:right;margin-left:auto}.series-nav small{display:block;color:var(--text-faint);font-size:.75rem;margin-bottom:3px}.article-checklist{list-style:none;padding-left:0}.article-checklist li{margin:.7rem 0}.article-checklist li:before{content:"✓";margin-right:9px}.architecture-tree{padding:18px 20px;background:var(--bg-inset);border:1px solid var(--border);overflow:auto;font-family:var(--mono);font-size:.82rem;color:var(--text-dim)}</style>
+</head><body><div class="article-progress" id="articleProgress"></div>
+<nav class="navbar navbar-expand-lg navbar-dark sticky-top"><div class="container"><a class="navbar-brand" href="../../index.html">Tech<span class="brand-highlight"> Forge </span></a>
+<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavigation"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="mainNavigation"><ul class="navbar-nav ms-auto">
+<li class="nav-item"><a class="nav-link" href="../../index.html">Home</a></li><li class="nav-item"><a class="nav-link active" href="../ai-automation.html">Articles</a></li><li class="nav-item"><a class="nav-link" href="../../index.html#topics">Topics</a></li><li class="nav-item"><a class="nav-link" href="../../index.html#projects">Projects</a></li></ul></div></div></nav>
+<header class="article-hero"><div class="container"><span class="article-category"><i class="bi bi-robot"></i> AI Automation • Part 06 of 6</span>
+<h1 class="article-title">Production AI Automation Architecture</h1><p class="article-subtitle">Design AI automation that is observable, secure, cost-aware and safe enough to integrate into engineering workflows.</p>
+<div class="article-meta"><span><i class="bi bi-person"></i> Rama Krishna</span><span class="article-meta-divider">•</span><span><i class="bi bi-cpu"></i> AI + QA</span><span class="article-meta-divider">•</span><span><i class="bi bi-code-slash"></i> Automation Engineering</span></div>
+<div class="article-hero-visual"><i class="bi bi-robot article-hero-icon"></i></div></div></header>
+<main class="article-section" id="article"><div class="container"><div class="series-strip"><strong>Series</strong><a href="01-ai-for-qa.html" class="">01</a><a href="02-ai-test-generation.html" class="">02</a><a href="03-ai-test-agents.html" class="">03</a><a href="04-self-healing-automation.html" class="">04</a><a href="05-ai-api-ui-testing.html" class="">05</a><a href="06-production-ai-automation.html" class="active">06</a><a href="../ai-automation.html" class="ms-auto">Series Home <i class="bi bi-arrow-right"></i></a></div>
+<div class="article-layout"><article class="article-content"><h2 id="architecture">Reference Architecture</h2>
+<pre class="architecture-tree"><code>Requirement / Issue / Swagger
+            ↓
+       Agent Orchestrator
+       ↙      ↓       ↘
+ Planner    Tools    Knowledge
+    ↓        ↓          ↓
+ Test Plan  Browser/API  Repo/Data
+       \      |       /
+        Validation Layer
+              ↓
+       Deterministic Tests
+              ↓
+       Results + Evidence
+              ↓
+        Human / CI Gate</code></pre>
+<p>Production systems need explicit boundaries between reasoning, tool execution and final quality decisions.</p>
+<h2 id="guardrails">1. Guardrails</h2>
+<ul class="article-checklist"><li>Allow-list tools and environments.</li><li>Limit write operations.</li><li>Require approval for destructive actions.</li><li>Validate structured outputs.</li><li>Set time, step and token limits.</li><li>Keep an audit trail.</li></ul>
+<h2 id="observability">2. Observability</h2>
+<p>Measure agent runs like any other engineering system: latency, tool calls, failures, retries, token usage, successful task completion and human interventions. Modern agent tooling increasingly includes tracing and observability as part of the development workflow. citeturn0search4</p>
+<h2 id="security">3. Security</h2>
+<p>Never give an agent broader permissions than the task requires. Separate test credentials from production credentials, protect secrets and treat retrieved content as untrusted input.</p>
+<h2 id="cost">4. Cost & Context Management</h2>
+<p>Keep prompts focused, cache stable context, summarize long traces and use deterministic tools for mechanical work. The model should reason about work—not repeatedly consume the entire repository.</p>
+<h2 id="delivery">5. CI/CD Integration</h2>
+<pre class="architecture-tree"><code>Pull Request
+    ↓
+Deterministic Smoke Tests
+    ↓
+AI Analysis on Failures
+    ↓
+Evidence / Suggested Action
+    ↓
+Human or Policy Gate
+    ↓
+Merge / Reject</code></pre>
+<p>AI should improve the signal around the pipeline, while release gates remain explicit and measurable.</p>
+<div class="article-callout"><div class="article-callout-title"><i class="bi bi-rocket-takeoff"></i> Portfolio Goal</div><p class="mb-0"><strong>Build a small, auditable QA agent before attempting a fully autonomous testing platform.</strong></p></div><div class="series-nav"><a href="05-ai-api-ui-testing.html"><i class="bi bi-arrow-left"></i><span><small>Previous</small>AI-Powered API & UI Testing</span></a><span></span></div></article>
+<aside class="article-sidebar"><div class="article-toc"><div class="article-toc-title">On This Page</div><ul><li><a href="#architecture">Reference Architecture</a></li><li><a href="#guardrails">Guardrails</a></li><li><a href="#observability">Observability</a></li><li><a href="#security">Security</a></li><li><a href="#cost">Cost & Context</a></li><li><a href="#delivery">CI/CD Integration</a></li></ul></div></aside></div></div></main>
+<footer><div class="container"><div class="footer-brand">Tech<span class="brand-highlight"> Forge </span></div><small>Engineering • Automation • AI</small><hr><div class="footer-bottom"><small>© 2026 TechForge. All rights reserved.</small><small>Built with HTML + Bootstrap</small></div></div></footer>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script><script>
+const p=document.getElementById("articleProgress");window.addEventListener("scroll",()=>{const d=document.documentElement,h=d.scrollHeight-d.clientHeight;p.style.width=(h?d.scrollTop/h*100:0)+"%";});
+document.querySelectorAll(".copy-code").forEach(b=>b.addEventListener("click",async()=>{await navigator.clipboard.writeText(b.closest(".code-block").querySelector("code").innerText);const x=b.innerHTML;b.innerHTML="✓ Copied";setTimeout(()=>b.innerHTML=x,1200)}));
+</script></body></html>
